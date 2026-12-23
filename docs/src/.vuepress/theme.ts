@@ -20,7 +20,7 @@ export default hopeTheme({
         name: "zjkal",
         url: "https://github.com/zjkal",
     },
-    logo: "https://cdn.0x1.site/logo-time-helper.svg",
+    logo: "/assets/image/logo.svg",
     repo: "zjkal/time-helper",
     repoDisplay: false,
     docsDir: "docs/src",

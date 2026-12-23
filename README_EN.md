@@ -129,7 +129,14 @@ View [Changelog](https://time-helper-docs.vercel.app/en/appendices/chang-log.htm
                 <a href="https://github.com/iuyes">
                     <img src="https://avatars.githubusercontent.com/u/2977219?v=4" width="100;" alt="iuyes"/>
                     <br />
-                    <sub><b>Li Yunlong</b></sub>
+                    <sub><b>李云龙</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/dkoin">
+                    <img src="https://avatars.githubusercontent.com/u/5207234?v=4" width="100;" alt="dkoin"/>
+                    <br />
+                    <sub><b>dkoin</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -140,10 +147,19 @@ View [Changelog](https://time-helper-docs.vercel.app/en/appendices/chang-log.htm
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/dkoin">
-                    <img src="https://avatars.githubusercontent.com/u/5207234?v=4" width="100;" alt="dkoin"/>
+                <a href="https://github.com/shaurya703">
+                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
                     <br />
-                    <sub><b>dkoin</b></sub>
+                    <sub><b>Shaurya Kesarwani</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/zookao">
+                    <img src="https://avatars.githubusercontent.com/u/7577176?v=4" width="100;" alt="zookao"/>
+                    <br />
+                    <sub><b>caozongchao</b></sub>
                 </a>
             </td>
             <td align="center">

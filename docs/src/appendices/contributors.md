@@ -4,6 +4,7 @@ order: 3
 
 # 😎 开发者们
 
+<!-- readme: contributors -start -->
 <table>
 	<tbody>
 		<tr>
@@ -43,14 +44,21 @@ order: 3
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/shaurya703">
+                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
+                    <br />
+                    <sub><b>Shaurya Kesarwani</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
+            <td align="center">
                 <a href="https://github.com/zookao">
                     <img src="https://avatars.githubusercontent.com/u/7577176?v=4" width="100;" alt="zookao"/>
                     <br />
                     <sub><b>caozongchao</b></sub>
                 </a>
             </td>
-		</tr>
-		<tr>
             <td align="center">
                 <a href="https://github.com/wolf-leo">
                     <img src="https://avatars.githubusercontent.com/u/37436228?v=4" width="100;" alt="wolf-leo"/>
@@ -59,5 +67,6 @@ order: 3
                 </a>
             </td>
 		</tr>
-	</tbody>
+	<tbody>
 </table>
+<!-- readme: contributors -end -->

@@ -170,7 +170,7 @@ View [Changelog](https://time-helper-docs.vercel.app/en/appendices/chang-log.htm
                 </a>
             </td>
 		</tr>
-	<tbody>
+	</tbody>
 </table>
 <!-- readme: contributors -end -->
 

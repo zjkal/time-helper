@@ -4,6 +4,9 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.20 Dec 23, 2026
+> * Fix rounded beforeMonth/afterMonth at the end of a month
+
 > v1.1.19 November 5, 2026
 > * Sync data of 2027 China holidays
 

@@ -104,7 +104,11 @@ composer require zjkal/time-helper
 
 ## 📃 更新日志
 
-查看[更新日志](https://time-helper-docs.vercel.app/appendices/chang-log.html)
+**v1.1.21**（2026-12-23）
+
+- 修复 `toTimestamp()` 对仅含年月等特殊格式（如 `2026年2月`、`2026.02 10:20`）的解析：不再把「日」当成运行当天，统一按当月 1 日补齐，与 `2026-02` 等行为一致。
+
+查看完整[更新日志](https://time-helper-docs.vercel.app/appendices/chang-log.html)
 
 ## 😎 开发者们
 

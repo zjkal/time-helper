@@ -7,6 +7,8 @@ order: 7
 These methods keep their existing flexible parsing. To reject invalid dates or require an exact input format, see [Strict Date Parsing](./strict-parsing.md).
 `toTimestamp(0)` and `toTimestamp('0')` return the Unix epoch timestamp `0`; `null` and an empty string still mean the current time.
 
+Month-only flexible inputs (e.g. `2026年2月`, `2026.02 10:20`) fill in the missing day as the **first day of that month**, consistent with forms such as `2026-02` (since **v1.1.21**; earlier releases incorrectly used today's day).
+
 ::: tip
 It is used to convert crawlers crawling web pages or third-party programs to connect with different time formats
 :::
@@ -88,6 +90,10 @@ TimeHelper::toTimestamp('Apr 11, 2020');
 /* Convert irregular dates to timestamps */
 TimeHelper::toTimestamp('2023年9月 5点');
 // 1693515600
+
+/* Month-only input uses the first day of that month */
+TimeHelper::toTimestamp('2026年2月');
+// same as strtotime('2026-02-01')
 ```
 
 ## modifyTimestamp()

@@ -4,6 +4,9 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.21 Dec 23, 2026
+> * Fix `toTimestamp()` using today's day when parsing month-only special formats (e.g. `2026年2月`, `2026.02 10:20`); missing fields now default to the first day of that month (time parts are kept), consistent with inputs such as `2026-02`.
+
 > v1.1.20 Dec 23, 2026
 > * Fix rounded beforeMonth/afterMonth at the end of a month
 

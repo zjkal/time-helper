@@ -171,7 +171,7 @@ composer require zjkal/time-helper
                 </a>
             </td>
 		</tr>
-	</tbody>
+	<tbody>
 </table>
 <!-- readme: contributors -end -->
 

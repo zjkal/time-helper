@@ -18,6 +18,14 @@ class TimeHelperTest extends TestCase
         $this->assertSame(1696132800, TimeHelper::afterMonth(1, '2023-9-1 12:00:00'));
     }
 
+    public function testRoundedMonthFromMonthEnd()
+    {
+        $this->assertSame(strtotime('2026-02-01'), TimeHelper::beforeMonth(1, '2026-03-31 12:00:00', true));
+        $this->assertSame(strtotime('2025-11-01'), TimeHelper::beforeMonth(2, '2026-01-31 12:00:00', true));
+        $this->assertSame(strtotime('2026-02-01'), TimeHelper::afterMonth(1, '2026-01-31 12:00:00', true));
+        $this->assertSame(strtotime('2026-11-01'), TimeHelper::afterMonth(1, '2026-10-31 12:00:00', true));
+    }
+
     public function testSecondMinute()
     {
         $this->assertSame(3600, TimeHelper::secondMinute(60));

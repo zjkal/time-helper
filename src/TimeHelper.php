@@ -566,7 +566,9 @@ class TimeHelper
      */
     public static function beforeMonth(int $month = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('-%d month', $month), $datetime);
+        // 取整时从当月 1 号开始计算，避免 3 月 31 日减 1 个月进位回 3 月。
+        $modifier = $round ? 'first day of -%d month' : '-%d month';
+        $timestamp = self::modifyTimestamp(sprintf($modifier, $month), $datetime);
         return $round ? strtotime(date('Y-m-1 00:00:00', $timestamp)) : $timestamp;
     }
 
@@ -579,7 +581,9 @@ class TimeHelper
      */
     public static function afterMonth(int $month = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('+%d month', $month), $datetime);
+        // 取整时从当月 1 号开始计算，避免 1 月 31 日加 1 个月进位到 3 月。
+        $modifier = $round ? 'first day of +%d month' : '+%d month';
+        $timestamp = self::modifyTimestamp(sprintf($modifier, $month), $datetime);
         return $round ? strtotime(date('Y-m-1 00:00:00', $timestamp)) : $timestamp;
     }
 

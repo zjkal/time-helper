@@ -185,12 +185,6 @@ composer require zjkal/time-helper
 
 [![](https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.svg)](https://www.jetbrains.com/?from=github)
 
-## 🐧 扫以下二维码加入 QQ 频道
-
-<a href="https://pd.qq.com/s/7h2hvcuxs">
-  <img src="https://cdn.0x1.site/qrcode-qqpd.png"  alt="QQ频道-世界上最好的编程语言"/>
-</a>
-
 ## 📖 开源协议
 
 TimeHelper 遵循[MIT 开源协议](https://github.com/zjkal/time-helper/blob/main/LICENSE), 意味着您无需任何授权, 即可免费将 TimeHelper 应用到您的项目中

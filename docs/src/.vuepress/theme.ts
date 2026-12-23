@@ -11,8 +11,7 @@ const commonLocales: object = {
         "Copyright © 2024 <a href='https://github.com/zjkal' target='_blank' style='font-weight: normal'>zjkal</a> | " +
         "Powered by <a href='https://vercel.com/' target='_blank' style='font-weight: normal'>Vercel</a> | " +
         "Built with <a href='https://github.com/vuejs/vuepress' target='_blank' style='font-weight: normal'>VuePress</a> | " +
-        "Theme by <a href='https://github.com/vuepress-theme-hope/vuepress-theme-hope' target='_blank' style='font-weight: normal'>Hope</a> | " +
-        "CDN by <a href='https://www.upyun.com/?utm_source=lianmeng&utm_medium=referral' target='_blank'><img src='https://cdn.0x1.site/upyun.png' alt='upyun' style='vertical-align: middle;width: 60px'></a>"
+        "Theme by <a href='https://github.com/vuepress-theme-hope/vuepress-theme-hope' target='_blank' style='font-weight: normal'>Hope</a>"
 }
 
 export default hopeTheme({

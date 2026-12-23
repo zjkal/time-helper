@@ -38,6 +38,14 @@ class BoundaryTest extends TestCase
         }
     }
 
+    public function testMonthOnlyDateStartsOnFirstDayOfMonth()
+    {
+        $this->assertSame(strtotime('2026-02-01'), TimeHelper::toTimestamp('2026年2月'));
+        $this->assertSame(strtotime('2026-02-01'), TimeHelper::toTimestamp('2026年02月'));
+        $this->assertSame(strtotime('2026-02-01 10:20:00'), TimeHelper::toTimestamp('2026年2月 10:20'));
+        $this->assertSame(strtotime('2026-02-01 10:20:00'), TimeHelper::toTimestamp('2026.02 10:20'));
+    }
+
     public function testEpochAndTimezoneStringTimestamp()
     {
         $this->assertTrue(TimeHelper::isTimestamp(0));

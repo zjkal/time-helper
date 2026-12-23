@@ -99,8 +99,8 @@ class TimeHelper
                         //获取日期的格式
                         if (date_create_from_format($date_format, $date) !== false) {
                             $datetime_format = ($time_format_str) ? "$date_format $time_format_str" : $date_format;
-                            //获取日期时间对象
-                            $datetime_obj = date_create_from_format($datetime_format, $datetime);
+                            //获取日期时间对象；末尾的 | 让格式中没有的字段(如 Y年m月 的日)取 1 或 0，而不是当前时间
+                            $datetime_obj = date_create_from_format($datetime_format . '|', $datetime);
                             if ($datetime_obj !== false) {
                                 return strtotime($datetime_obj->format('Y-m-d' . ($time_format_str ? ' H:i:s' : '')));
                             }

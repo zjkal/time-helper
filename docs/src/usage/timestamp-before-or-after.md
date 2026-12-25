@@ -4,6 +4,14 @@ order: 5
 
 # ⚓ 获取前后时间戳
 
+::: tip 时、分与日及以上单位
+`beforeMinute` / `afterMinute`、`beforeHour` / `afterHour` 按**固定时长**计算：每 1 分钟为 60 秒、每 1 小时为 3600 秒，与墙上时钟在夏令时切换时是否多出一小时无关。
+
+`round` 为 `true` 时，在**当前默认时区**下向下取整到该分钟的 0 秒或该小时的 0 分 0 秒（兼容 `Asia/Kolkata` 等半小时间隔时区），不会在夏令时「重复出现」的同一本地时刻上产生歧义。
+
+`beforeDay` / `afterDay` 及周、月、年仍按日历单位增减，一天的长度可因夏令时而不是固定的 86400 秒。详见 [时间区间](/usage/time-range.md)。
+:::
+
 ## beforeMinute()
 
 ### 获取指定时间 N 分钟前的时间戳
@@ -62,6 +70,12 @@ TimeHelper::afterMinute(20,'2022-3-2 10:15:33');
 /* 获取1分钟后的时间戳 */
 TimeHelper::afterMinute();
 // 1698734495
+```
+
+```php
+/* 夏令时结束日：按实经过的秒数取整，避免重复出现的 01:00 被解析错 */
+date_default_timezone_set('America/New_York');
+TimeHelper::beforeHour(0, 1762065000, true); // 该时刻所在小时的 0 分 0 秒
 ```
 
 ## beforeHour()

@@ -4,6 +4,14 @@ order: 5
 
 # ⚓ Timestamp Before or After
 
+::: tip Minutes, hours, and larger units
+`beforeMinute` / `afterMinute` and `beforeHour` / `afterHour` use **fixed durations**: each minute is 60 seconds and each hour is 3600 seconds, regardless of daylight saving transitions on the wall clock.
+
+When `round` is `true`, the result is floored to the start of the current minute or hour in the **default time zone** (including zones such as `Asia/Kolkata` with a 30-minute offset), without ambiguous `strtotime` parsing when a local time occurs twice.
+
+`beforeDay` / `afterDay` and week, month, and year methods still move by calendar units; a calendar day may not be exactly 86400 seconds when DST applies. See [Time range](/en/usage/time-range.md).
+:::
+
 ## beforeMinute()
 
 ### Gets the timestamp N minutes before the specified time
@@ -62,6 +70,12 @@ TimeHelper::afterMinute(20,'2022-3-2 10:15:33');
 /* Get the timestamp after 1 minute */
 TimeHelper::afterMinute();
 // 1698734495
+```
+
+```php
+/* End of daylight saving: rounding uses elapsed seconds, not ambiguous wall-clock parse */
+date_default_timezone_set('America/New_York');
+TimeHelper::beforeHour(0, 1762065000, true); // start of the hour for that instant
 ```
 
 ## beforeHour()

@@ -4,6 +4,9 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.23 Dec 25, 2026
+> * Fix `beforeHour` / `afterHour` / `beforeMinute` / `afterMinute` on the night clocks go back (end of daylight saving): offsets and `$round` could be off by an hour or resolve to the wrong duplicate local time; hours and minutes now use fixed second counts, with rounding aligned to the current time zone.
+
 > v1.1.22 Dec 25, 2026
 > * Fix handling of PHP **integer** timestamps in `toTimestamp()` and `timezoneFormat()`: values before 1970 or after 2099 (e.g. results from `beforeYear()` / `afterYear()`) are no longer passed to `strtotime()` and no longer cause `TypeError`; methods such as `format()` and `diffYears()` work as expected.
 

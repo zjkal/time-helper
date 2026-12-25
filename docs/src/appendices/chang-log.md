@@ -4,6 +4,9 @@ order: 2
 
 # 📄 更新日志
 
+> v1.1.23 2026年12月25日
+> * 修复夏令时「回拨」当日 `beforeHour` / `afterHour` / `beforeMinute` / `afterMinute` 偏移与 `$round` 取整可能差一小时或解析到错误本地时刻的问题；时、分按固定秒数计算，取整按当前时区的分、秒向下对齐。
+
 > v1.1.22 2026年12月25日
 > * 修复 `toTimestamp()` 与 `timezoneFormat()` 对 PHP **整数**时间戳的处理：1970 年以前或 2099 年以后（如 `beforeYear()` / `afterYear()` 的返回值）不再误入 `strtotime()` 触发 `TypeError`，`format()`、`diffYears()` 等依赖 `toTimestamp()` 的方法可正常使用。
 

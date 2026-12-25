@@ -135,4 +135,16 @@ class BoundaryTest extends TestCase
         $this->assertIsInt(TimeHelper::getMilliTimestamp());
         $this->assertIsInt(TimeHelper::getMicroTimestamp());
     }
+
+    public function testDayFirstDatesAreNotReadAsMonthFirst(): void
+    {
+        $this->assertSame(strtotime('2033-10-28'), TimeHelper::toTimestamp('28/10/2033'));
+        $this->assertSame(strtotime('2026-04-13 20:37:00'), TimeHelper::toTimestamp('13/4/2026 20:37'));
+        $this->assertSame(strtotime('2026-04-13 20:37:00'), TimeHelper::toTimestamp('13/04/2026 8:37 pm'));
+        $this->assertSame(strtotime('2026-04-13 20:00:00'), TimeHelper::toTimestamp('13/04/2026 20点'));
+        // 两种写法都成立时仍按 m/d/Y 解析
+        $this->assertSame(strtotime('2026-03-04'), TimeHelper::toTimestamp('03/04/2026'));
+        // 没有格式能准确匹配时仍会进位
+        $this->assertSame(strtotime('2025-03-02'), TimeHelper::toTimestamp('2025年02月30日'));
+    }
 }

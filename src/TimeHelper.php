@@ -100,16 +100,27 @@ class TimeHelper
                             }
                         }
                     }
+                    $overflowed = null;
                     foreach (self::$date_formats as $date_format) {
                         //获取日期的格式
                         if (date_create_from_format($date_format, $date) !== false) {
+                            // 必须在下一次解析之前读取；有警告表示数值越界并已进位，如把 28/10/2033 当作 m/d/Y
+                            $errors = DateTime::getLastErrors();
                             $datetime_format = ($time_format_str) ? "$date_format $time_format_str" : $date_format;
                             //获取日期时间对象；末尾的 | 让格式中没有的字段(如 Y年m月 的日)取 1 或 0，而不是当前时间
                             $datetime_obj = date_create_from_format($datetime_format . '|', $datetime);
                             if ($datetime_obj !== false) {
-                                return strtotime($datetime_obj->format('Y-m-d' . ($time_format_str ? ' H:i:s' : '')));
+                                $timestamp = strtotime($datetime_obj->format('Y-m-d' . ($time_format_str ? ' H:i:s' : '')));
+                                if ($errors === false || $errors['warning_count'] === 0) {
+                                    return $timestamp;
+                                }
+                                $overflowed = $overflowed ?? $timestamp;
                             }
                         }
+                    }
+                    // 没有任何格式能准确匹配时，保留原来的进位结果
+                    if ($overflowed !== null) {
+                        return $overflowed;
                     }
                 }
 

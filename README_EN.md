@@ -105,12 +105,6 @@ View [Documentation](https://time-helper-docs.vercel.app/en/)
 
 **v1.1.22** (2026-12-25)
 
-- Fix PHP integer timestamps in `toTimestamp()` / `timezoneFormat()`: values before 1970 or after 2099 (e.g. from `beforeYear()`) no longer cause `TypeError` and work with `format()`, `diffYears()`, and similar methods.
-
-**v1.1.21** (2026-12-23)
-
-- Fix `toTimestamp()` for month-only special formats (e.g. `2026年2月`, `2026.02 10:20`): the day is no longer taken from today's date; it defaults to the first day of the month, matching behavior such as `2026-02`.
-
 View the full [Changelog](https://time-helper-docs.vercel.app/en/appendices/chang-log.html)
 
 ## 😎 Developers

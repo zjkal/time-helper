@@ -4,6 +4,9 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.22 Dec 25, 2026
+> * Fix handling of PHP **integer** timestamps in `toTimestamp()` and `timezoneFormat()`: values before 1970 or after 2099 (e.g. results from `beforeYear()` / `afterYear()`) are no longer passed to `strtotime()` and no longer cause `TypeError`; methods such as `format()` and `diffYears()` work as expected.
+
 > v1.1.21 Dec 23, 2026
 > * Fix `toTimestamp()` using today's day when parsing month-only special formats (e.g. `2026年2月`, `2026.02 10:20`); missing fields now default to the first day of that month (time parts are kept), consistent with inputs such as `2026-02`.
 

@@ -104,6 +104,10 @@ composer require zjkal/time-helper
 
 ## 📃 更新日志
 
+**v1.1.22**（2026-12-25）
+
+- 修复 `toTimestamp()` / `timezoneFormat()` 对 PHP 整数时间戳的处理：1970 年前或 2099 年后的时间戳（如 `beforeYear()` 返回值）不再触发 `TypeError`，可与 `format()`、`diffYears()` 等方法链式使用。
+
 **v1.1.21**（2026-12-23）
 
 - 修复 `toTimestamp()` 对仅含年月等特殊格式（如 `2026年2月`、`2026.02 10:20`）的解析：不再把「日」当成运行当天，统一按当月 1 日补齐，与 `2026-02` 等行为一致。

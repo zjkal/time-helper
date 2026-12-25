@@ -39,6 +39,10 @@ TimeHelper::timezoneFormat('America/Los_Angeles');
 /* 将时间戳转换为伦敦时间 */
 TimeHelper::timezoneFormat('Europe/London', null, 1692097543);
 // 11:19:03
+
+/* 1970 年以前或 2099 年以后的整数时间戳（自 v1.1.22 起） */
+TimeHelper::timezoneFormat('Asia/Shanghai', null, strtotime('1965-05-05'), 'Y-m-d');
+// 1965-05-05
 ```
 
 ::: info

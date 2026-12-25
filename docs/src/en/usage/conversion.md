@@ -9,6 +9,8 @@ These methods keep their existing flexible parsing. To reject invalid dates or r
 
 Month-only flexible inputs (e.g. `2026年2月`, `2026.02 10:20`) fill in the missing day as the **first day of that month**, consistent with forms such as `2026-02` (since **v1.1.21**; earlier releases incorrectly used today's day).
 
+PHP **`int`** arguments are always treated as Unix timestamps, including values before 1970 or after 2099 (since **v1.1.22**). They are not passed to `strtotime()`. `isTimestamp()` still only recognizes numeric values within the loose 1970–2099 range, to tell timestamp-like numeric strings apart from date strings.
+
 ::: tip
 It is used to convert crawlers crawling web pages or third-party programs to connect with different time formats
 :::
@@ -94,6 +96,13 @@ TimeHelper::toTimestamp('2023年9月 5点');
 /* Month-only input uses the first day of that month */
 TimeHelper::toTimestamp('2026年2月');
 // same as strtotime('2026-02-01')
+
+/* Integer timestamps outside the loose range (e.g. from beforeYear) */
+TimeHelper::format('Y-m-d', TimeHelper::beforeYear(10, '1975-03-01'));
+// 1965-03-01
+
+TimeHelper::diffYears(strtotime('1965-05-05'), '2020-05-05');
+// 55
 ```
 
 ## modifyTimestamp()

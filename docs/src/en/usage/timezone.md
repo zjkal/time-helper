@@ -39,6 +39,10 @@ TimeHelper::timezoneFormat('America/Los_Angeles');
 /* Convert timestamps to London time */
 TimeHelper::timezoneFormat('Europe/London', null, 1692097543);
 // 11:19:03
+
+/* Integer timestamps before 1970 or after 2099 (since v1.1.22) */
+TimeHelper::timezoneFormat('Asia/Shanghai', null, strtotime('1965-05-05'), 'Y-m-d');
+// 1965-05-05
 ```
 
 ::: info

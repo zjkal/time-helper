@@ -71,6 +71,11 @@ class TimeHelper
             return time();
         }
 
+        // 整数一定是时间戳；1970 年以前或 2099 年以后的结果(如 beforeYear() 的返回值)也要能回传。
+        if (is_int($datetime)) {
+            return $datetime;
+        }
+
         $start = min(0, strtotime('1970-01-01 00:00:00'));
         $end = strtotime('2099-12-31 23:59:59');
         //判断是否为时间戳
@@ -701,7 +706,7 @@ class TimeHelper
      */
     public static function timezoneFormat(string $toTimezone, ?string $fromTimezone = null, $datetime = 'now', string $format = 'Y-m-d H:i:s'): string
     {
-        if (self::isTimestamp($datetime)) {
+        if (is_int($datetime) || self::isTimestamp($datetime)) {
             $date = new DateTime();
             $date->setTimestamp((int) $datetime);
             $date->setTimezone(new DateTimeZone('UTC'));

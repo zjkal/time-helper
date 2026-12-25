@@ -22,6 +22,29 @@ class BoundaryTest extends TestCase
         $this->assertSame(0, TimeHelper::toTimestamp('1970-01-01 00:00:00 UTC'));
     }
 
+    public function testIntegerTimestampsOutsideTheLooseRange()
+    {
+        $timezone = date_default_timezone_get();
+        try {
+            foreach (['UTC', 'Asia/Shanghai', 'America/New_York'] as $name) {
+                date_default_timezone_set($name);
+
+                foreach (['1900-01-01', '1965-05-05', '1969-12-30', '2100-01-02', '2150-06-01'] as $date) {
+                    $timestamp = strtotime($date);
+                    $this->assertSame($timestamp, TimeHelper::toTimestamp($timestamp));
+                    $this->assertSame($date, TimeHelper::format('Y-m-d', $timestamp));
+                    $this->assertSame($date, TimeHelper::timezoneFormat($name, null, $timestamp, 'Y-m-d'));
+                }
+
+                $this->assertSame('1965-03-01', TimeHelper::format('Y-m-d', TimeHelper::beforeYear(10, '1975-03-01')));
+                $this->assertSame('2105-03-01', TimeHelper::format('Y-m-d', TimeHelper::afterYear(10, '2095-03-01')));
+                $this->assertSame(55, TimeHelper::diffYears(strtotime('1965-05-05'), '2020-05-05'));
+            }
+        } finally {
+            date_default_timezone_set($timezone);
+        }
+    }
+
     public function testLooseParsingDoesNotWarnAndKeepsCompatibility()
     {
         set_error_handler(function ($severity, $message) {

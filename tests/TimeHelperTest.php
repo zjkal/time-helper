@@ -41,6 +41,22 @@ class TimeHelperTest extends TestCase
         $this->assertSame(1693544400, TimeHelper::afterHour(1, '2023-9-1 12:00:00'));
     }
 
+    public function testRoundedHourAndMinuteWhenClocksGoBack()
+    {
+        $timezone = date_default_timezone_get();
+        date_default_timezone_set('America/New_York');
+        try {
+            // 01:30 EST, the second 01:30 of that night
+            $datetime = 1762065000;
+            $this->assertSame(1762063200, TimeHelper::beforeHour(0, $datetime, true));
+            $this->assertSame(1762063200, TimeHelper::afterHour(1, $datetime - 3600, true));
+            $this->assertSame(1762065000, TimeHelper::beforeMinute(1, $datetime + 90, true));
+            $this->assertSame(1762065060, TimeHelper::afterMinute(1, $datetime + 30, true));
+        } finally {
+            date_default_timezone_set($timezone);
+        }
+    }
+
     public function testSecondHour()
     {
         $this->assertSame(3600, TimeHelper::secondHour(1));

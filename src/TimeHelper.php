@@ -467,8 +467,8 @@ class TimeHelper
      */
     public static function beforeMinute(int $minute = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('-%d minute', $minute), $datetime);
-        return $round ? strtotime(date('Y-m-d H:i:00', $timestamp)) : $timestamp;
+        $timestamp = self::toTimestamp($datetime) - $minute * 60;
+        return $round ? $timestamp - (int)date('s', $timestamp) : $timestamp;
     }
 
     /**
@@ -480,8 +480,8 @@ class TimeHelper
      */
     public static function afterMinute(int $minute = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('+%d minute', $minute), $datetime);
-        return $round ? strtotime(date('Y-m-d H:i:00', $timestamp)) : $timestamp;
+        $timestamp = self::toTimestamp($datetime) + $minute * 60;
+        return $round ? $timestamp - (int)date('s', $timestamp) : $timestamp;
     }
 
     /**
@@ -493,8 +493,8 @@ class TimeHelper
      */
     public static function beforeHour(int $hour = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('-%d hour', $hour), $datetime);
-        return $round ? strtotime(date('Y-m-d H:00:00', $timestamp)) : $timestamp;
+        $timestamp = self::toTimestamp($datetime) - $hour * 3600;
+        return $round ? $timestamp - (int)date('i', $timestamp) * 60 - (int)date('s', $timestamp) : $timestamp;
     }
 
     /**
@@ -506,8 +506,8 @@ class TimeHelper
      */
     public static function afterHour(int $hour = 1, $datetime = null, bool $round = false): int
     {
-        $timestamp = self::modifyTimestamp(sprintf('+%d hour', $hour), $datetime);
-        return $round ? strtotime(date('Y-m-d H:00:00', $timestamp)) : $timestamp;
+        $timestamp = self::toTimestamp($datetime) + $hour * 3600;
+        return $round ? $timestamp - (int)date('i', $timestamp) * 60 - (int)date('s', $timestamp) : $timestamp;
     }
 
     /**

@@ -141,8 +141,12 @@ class BoundaryTest extends TestCase
                 $this->assertSame(0, $value % 1000);
             }
         }
-        $this->assertIsInt(TimeHelper::getMilliTimestamp());
-        $this->assertIsInt(TimeHelper::getMicroTimestamp());
+        foreach (['getMilliTimestamp' => 1000, 'getMicroTimestamp' => 1000000, 'getNanoTimestamp' => 1000000000] as $method => $scale) {
+            $before = time();
+            $value = TimeHelper::$method();
+            $this->assertGreaterThanOrEqual($before * $scale, $value, $method);
+            $this->assertLessThan((time() + 1) * $scale, $value, $method);
+        }
     }
 
     public function testGetTimestampRejectsInvalidLevel()

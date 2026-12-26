@@ -41,7 +41,7 @@ class TimeHelper
 
     /**
      * 判断是否为时间戳格式
-     * @param int|string $timestamp 要判断的字符串
+     * @param int|string|null $timestamp 要判断的字符串,null 返回 False
      * @return bool 如果是时间戳返回True,否则返回False
      */
     public static function isTimestamp($timestamp): bool

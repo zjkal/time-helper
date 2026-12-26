@@ -53,7 +53,6 @@ class BoundaryTest extends TestCase
         try {
             $this->assertSame(strtotime('2026-10-27'), TimeHelper::toTimestamp('2026年10月27日'));
             $this->assertSame(strtotime('2026-10-27 12:30:00'), TimeHelper::toTimestamp('2026年10月27日 12点30分'));
-            $this->assertSame(strtotime('2026-03-03'), TimeHelper::toTimestamp('2026-02-31'));
             $this->expectException(InvalidArgumentException::class);
             TimeHelper::toTimestamp('bad-date');
         } finally {
@@ -195,7 +194,43 @@ class BoundaryTest extends TestCase
         $this->assertSame(strtotime('2026-04-13 20:00:00'), TimeHelper::toTimestamp('13/04/2026 20点'));
         // 两种写法都成立时仍按 m/d/Y 解析
         $this->assertSame(strtotime('2026-03-04'), TimeHelper::toTimestamp('03/04/2026'));
-        // 没有格式能准确匹配时仍会进位
-        $this->assertSame(strtotime('2025-03-02'), TimeHelper::toTimestamp('2025年02月30日'));
+    }
+
+    public function testOverflowDatesAreRejected(): void
+    {
+        $values = [
+            '2026-02-31', '02/30/2026', '13/13/2026', '2026-13-01', '0000-00-00 00:00:00', '2026-01-01 24:00',
+            '2025年02月30日', '2026年13月40日', '2026年2月3日 25点', '20260230', '20261340',
+        ];
+        foreach ($values as $value) {
+            try {
+                TimeHelper::toTimestamp($value);
+                $this->fail("$value should be rejected");
+            } catch (InvalidArgumentException $e) {
+                $this->assertFalse(TimeHelper::isTimestamp($value), $value);
+            }
+        }
+    }
+
+    public function testCompactDateString(): void
+    {
+        $this->assertSame(strtotime('2026-01-01'), TimeHelper::toTimestamp('20260101'));
+        $this->assertSame('2026-01-01 00:00:00', TimeHelper::timezoneFormat('UTC', 'UTC', '20260101'));
+        $this->assertFalse(TimeHelper::isTimestamp('20260101'));
+        // 整数仍是时间戳
+        $this->assertTrue(TimeHelper::isTimestamp(20260101));
+        $this->assertSame(20260101, TimeHelper::toTimestamp(20260101));
+    }
+
+    public function testTimezoneFormatSupportsSpecialFormats(): void
+    {
+        $zone = date_default_timezone_get();
+        $this->assertSame('2026-10-26 16:00:00', TimeHelper::timezoneFormat('UTC', 'Asia/Shanghai', '2026年10月27日'));
+        $this->assertSame('2026-10-27 04:30:00', TimeHelper::timezoneFormat('UTC', 'Asia/Shanghai', '2026年10月27日 12点30分'));
+        $this->assertSame('2033-10-27 16:00:00', TimeHelper::timezoneFormat('UTC', '+08:00', '28/10/2033'));
+        $this->assertSame($zone, date_default_timezone_get());
+
+        $this->expectException(InvalidArgumentException::class);
+        TimeHelper::timezoneFormat('UTC', null, '2026-02-31');
     }
 }

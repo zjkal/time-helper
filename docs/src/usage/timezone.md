@@ -43,6 +43,10 @@ TimeHelper::timezoneFormat('Europe/London', null, 1692097543);
 /* 1970 年以前或 2099 年以后的整数时间戳（自 v1.1.22 起） */
 TimeHelper::timezoneFormat('Asia/Shanghai', null, strtotime('1965-05-05'), 'Y-m-d');
 // 1965-05-05
+
+/* 支持与 toTimestamp() 相同的特殊格式（自 v1.2.0 起） */
+TimeHelper::timezoneFormat('UTC', 'Asia/Shanghai', '2026年10月27日');
+// 2026-10-26 16:00:00
 ```
 
 ::: info

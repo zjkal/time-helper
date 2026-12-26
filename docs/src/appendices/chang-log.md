@@ -5,6 +5,9 @@ order: 2
 # 📄 更新日志
 
 > v1.2.0 2026年12月26日
+> * **行为变化**：越界的日期或时间（如 `2026-02-31`、`2026年2月3日 25点`、`24:00`、`0000-00-00`）不再自动进位，`toTimestamp()` 及依赖它的方法会抛出 `InvalidArgumentException`。
+> * **行为变化**：`19`/`20` 开头的 8 位数字字符串（如 `'20260101'`）按 `Ymd` 日期解析，`isTimestamp()` 返回 `false`；整数仍视为时间戳。
+> * `timezoneFormat()` 支持与 `toTimestamp()` 相同的特殊格式（如 `2026年10月27日`），解析失败时抛出 `InvalidArgumentException`。
 > * **行为变化**：引入 `ChinaHoliday` 不再把全局默认时区改为 `Asia/Shanghai`，节假日仍按北京时间判断。若你的代码依赖了原来的副作用，请自行调用 `date_default_timezone_set('Asia/Shanghai')`。
 > * 修正 2020 年春节延长假期数据：1 月 31 日、2 月 1 日为休息日。
 > * 修复零点被夏令时跳过的时区（如 `America/Havana`）下，`TimeRange` 周期起止点停在 01:00、与相邻周期重叠的问题。

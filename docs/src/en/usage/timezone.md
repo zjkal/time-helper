@@ -43,6 +43,10 @@ TimeHelper::timezoneFormat('Europe/London', null, 1692097543);
 /* Integer timestamps before 1970 or after 2099 (since v1.1.22) */
 TimeHelper::timezoneFormat('Asia/Shanghai', null, strtotime('1965-05-05'), 'Y-m-d');
 // 1965-05-05
+
+/* The same special formats as toTimestamp() (since v1.2.0) */
+TimeHelper::timezoneFormat('UTC', 'Asia/Shanghai', '2026年10月27日');
+// 2026-10-26 16:00:00
 ```
 
 ::: info

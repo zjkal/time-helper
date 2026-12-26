@@ -11,6 +11,11 @@ Month-only flexible inputs (e.g. `2026年2月`, `2026.02 10:20`) fill in the mis
 
 PHP **`int`** arguments are always treated as Unix timestamps, including values before 1970 or after 2099 (since **v1.1.22**). They are not passed to `strtotime()`. `isTimestamp()` still only recognizes numeric values within the loose 1970–2099 range, to tell timestamp-like numeric strings apart from date strings.
 
+Since **v1.2.0**:
+
+- Out-of-range dates or times (e.g. `2026-02-31`, `25点`, `24:00`) no longer roll over and throw `InvalidArgumentException`.
+- 8-digit strings starting with `19`/`20` are parsed as `Ymd` dates (e.g. `'20260101'`); integers are still timestamps.
+
 ::: tip
 It is used to convert crawlers crawling web pages or third-party programs to connect with different time formats
 :::
@@ -66,6 +71,10 @@ TimeHelper::isTimestamp('1646360133');
 /* Determine whether the following numbers are timestamps */
 TimeHelper::isTimestamp(164636013);
 // false
+
+/* A Ymd string is a date, not a timestamp */
+TimeHelper::isTimestamp('20260101');
+// false
 ```
 
 ## toTimestamp()
@@ -96,6 +105,14 @@ TimeHelper::toTimestamp('2023年9月 5点');
 /* Month-only input uses the first day of that month */
 TimeHelper::toTimestamp('2026年2月');
 // same as strtotime('2026-02-01')
+
+/* 8-digit Ymd string */
+TimeHelper::toTimestamp('20260101');
+// same as strtotime('2026-01-01')
+
+/* Out-of-range date */
+TimeHelper::toTimestamp('2026-02-31');
+// throws InvalidArgumentException
 
 /* Slash dates: d/m/Y when m/d/Y would overflow (day > 12) */
 TimeHelper::toTimestamp('28/10/2033');

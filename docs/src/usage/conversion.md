@@ -11,6 +11,11 @@ order: 7
 
 PHP **`int` 类型**的时间参数一律视为 Unix 时间戳，不受宽松区间（约 1970–2099）限制（自 **v1.1.22** 起）。区间外的整数不再误入 `strtotime()`。`isTimestamp()` 仍只识别该区间内的数值，用于区分「像时间戳的数字字符串」与日期字符串。
 
+自 **v1.2.0** 起：
+
+- 越界的日期或时间（如 `2026-02-31`、`25点`、`24:00`）不再自动进位，抛出 `InvalidArgumentException`。
+- `19`/`20` 开头的 8 位数字字符串按 `Ymd` 日期解析（如 `'20260101'`）；整数仍是时间戳。
+
 ::: tip
 用于爬虫爬取网页或第三方程序对接时,时间格式不统一的转换
 :::
@@ -66,6 +71,10 @@ TimeHelper::isTimestamp('1646360133');
 /* 判断以下数字是否为时间戳 */
 TimeHelper::isTimestamp(164636013);
 // false
+
+/* Ymd 格式的字符串是日期，不是时间戳 */
+TimeHelper::isTimestamp('20260101');
+// false
 ```
 
 ## toTimestamp()
@@ -96,6 +105,14 @@ TimeHelper::toTimestamp('2023年9月 5点');
 /* 仅年月时按当月 1 日解析 */
 TimeHelper::toTimestamp('2026年2月');
 // 与 strtotime('2026-02-01') 相同
+
+/* Ymd 格式的 8 位数字字符串 */
+TimeHelper::toTimestamp('20260101');
+// 与 strtotime('2026-01-01') 相同
+
+/* 越界日期 */
+TimeHelper::toTimestamp('2026-02-31');
+// 抛出 InvalidArgumentException
 
 /* 斜杠日期：无法按 m/d/Y 正确对齐时按 d/m/Y（日大于 12） */
 TimeHelper::toTimestamp('28/10/2033');

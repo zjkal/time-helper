@@ -5,6 +5,9 @@ order: 2
 # 📄 Changelog
 
 > v1.2.0 Dec 26, 2026
+> * **Behavior change**: out-of-range dates or times (e.g. `2026-02-31`, `2026年2月3日 25点`, `24:00`, `0000-00-00`) no longer roll over; `toTimestamp()` and the methods built on it throw `InvalidArgumentException`.
+> * **Behavior change**: 8-digit strings starting with `19`/`20` (e.g. `'20260101'`) are parsed as `Ymd` dates and `isTimestamp()` returns `false` for them; integers are still timestamps.
+> * `timezoneFormat()` supports the same special formats as `toTimestamp()` (e.g. `2026年10月27日`) and throws `InvalidArgumentException` when parsing fails.
 > * **Behavior change**: loading `ChinaHoliday` no longer changes the global default time zone to `Asia/Shanghai`; holidays are still evaluated in Beijing time. If your code relied on that side effect, call `date_default_timezone_set('Asia/Shanghai')` yourself.
 > * Correct the data for the extended 2020 Spring Festival: January 31 and February 1 are days off.
 > * Fix `TimeRange` boundaries staying at 01:00 and overlapping adjacent periods in time zones where daylight saving skips midnight (e.g. `America/Havana`).

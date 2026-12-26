@@ -46,6 +46,10 @@ class TimeHelper
      */
     public static function isTimestamp($timestamp): bool
     {
+        // 19/20 开头的 8 位数字字符串按 Ymd 日期处理，如 '20260101'
+        if (is_string($timestamp) && preg_match('/^(19|20)\d{6}$/D', $timestamp)) {
+            return false;
+        }
         // Unix 起点是绝对时刻，不能因默认时区位于 UTC 以西而排除 0。
         $start = min(0, strtotime('1970-01-01 00:00:00'));
         $end = strtotime('2099-12-31 23:59:59');
@@ -62,8 +66,10 @@ class TimeHelper
      * 请注意 m/d/y 或 d-m-y 格式的日期：分隔符为斜线（/）时，在月/日（m/d/Y）与日/月（d/m/Y）均可成立的情况下优先美洲 m/d/y；
      * 若按 m/d/Y 解析会触发 PHP 字段越界进位（如 28/10/2033），则跳过该格式并尝试 d/m/Y。分隔符为横杠（-）或点（.）时仍按欧洲 d-m-y 处理。
      * 为避免歧义，请尽可能使用 YYYY-MM-DD，或对本库的 parseExact() / date_create_from_format() 指定格式。
+     * 19/20 开头的 8 位数字字符串按 Ymd 日期解析；越界的日期或时间不自动进位。
      * @param int|string $datetime 要转换为时间戳的字符串或数字,如果为空则返回当前时间戳
      * @return int 时间戳
+     * @throws InvalidArgumentException 无法解析或日期时间越界
      */
     public static function toTimestamp($datetime = null): int
     {
@@ -77,57 +83,51 @@ class TimeHelper
             return $datetime;
         }
 
-        $start = min(0, strtotime('1970-01-01 00:00:00'));
-        $end = strtotime('2099-12-31 23:59:59');
-        //判断是否为时间戳
-        if (is_numeric($datetime) && $datetime <= $end && $datetime >= $start) {
+        if (self::isTimestamp($datetime)) {
             return intval($datetime);
-        } else {
-            $timestamp = strtotime($datetime);
-            // strtotime() 成功时也可能返回 0，只有 false 表示解析失败。
-            if ($timestamp !== false) {
-                return $timestamp;
-            } else {
-                /* 尝试处理特殊的日期格式 */
-                [$date, $time] = array_pad(explode(' ', $datetime, 2), 2, '');
-                if ($date) {
-                    //获取时间的格式
-                    $time_format_str = '';
-                    if ($time) {
-                        foreach (self::$time_formats as $time_format) {
-                            if (date_create_from_format($time_format, $time) !== false) {
-                                $time_format_str = $time_format;
-                                break;
-                            }
-                        }
-                    }
-                    $overflowed = null;
-                    foreach (self::$date_formats as $date_format) {
-                        //获取日期的格式
-                        if (date_create_from_format($date_format, $date) !== false) {
-                            // 必须在下一次解析之前读取；有警告表示数值越界并已进位，如把 28/10/2033 当作 m/d/Y
-                            $errors = DateTime::getLastErrors();
-                            $datetime_format = ($time_format_str) ? "$date_format $time_format_str" : $date_format;
-                            //获取日期时间对象；末尾的 | 让格式中没有的字段(如 Y年m月 的日)取 1 或 0，而不是当前时间
-                            $datetime_obj = date_create_from_format($datetime_format . '|', $datetime);
-                            if ($datetime_obj !== false) {
-                                $timestamp = strtotime($datetime_obj->format('Y-m-d' . ($time_format_str ? ' H:i:s' : '')));
-                                if ($errors === false || $errors['warning_count'] === 0) {
-                                    return $timestamp;
-                                }
-                                $overflowed = $overflowed ?? $timestamp;
-                            }
-                        }
-                    }
-                    // 没有任何格式能准确匹配时，保留原来的进位结果
-                    if ($overflowed !== null) {
-                        return $overflowed;
-                    }
-                }
+        }
 
-                throw new InvalidArgumentException('Param datetime must be a timestamp or a string time');
+        return self::parseString($datetime, new DateTimeZone(date_default_timezone_get()))->getTimestamp();
+    }
+
+    // 按指定时区宽松解析日期字符串；越界的日期或时间(如 2026-02-31)不做进位，直接抛异常
+    private static function parseString(string $datetime, DateTimeZone $zone): DateTime
+    {
+        try {
+            $result = new DateTime($datetime, $zone);
+            $errors = DateTime::getLastErrors();
+            // 只拦截越界警告(... was invalid)，重复声明时区等其他警告照常解析
+            if ($errors === false || !preg_grep('/was invalid/', $errors['warnings'])) {
+                return $result;
+            }
+        } catch (Exception $e) {
+            // 原生解析失败时继续尝试下面的特殊格式
+        }
+
+        /* 尝试处理特殊的日期格式 */
+        $time = array_pad(explode(' ', $datetime, 2), 2, '')[1];
+        //获取时间的格式
+        $time_format_str = '';
+        if ($time) {
+            foreach (self::$time_formats as $time_format) {
+                if (date_create_from_format($time_format, $time) !== false) {
+                    $time_format_str = $time_format;
+                    break;
+                }
             }
         }
+        foreach (self::$date_formats as $date_format) {
+            $datetime_format = ($time_format_str) ? "$date_format $time_format_str" : $date_format;
+            //末尾的 | 让格式中没有的字段(如 Y年m月 的日)取 1 或 0，而不是当前时间
+            $result = date_create_from_format($datetime_format . '|', $datetime, $zone);
+            // 有警告表示数值越界并已进位，如把 28/10/2033 当作 m/d/Y，需继续尝试下一种格式
+            $errors = DateTime::getLastErrors();
+            if ($result !== false && ($errors === false || $errors['warning_count'] === 0)) {
+                return $result;
+            }
+        }
+
+        throw new InvalidArgumentException('Param datetime must be a timestamp or a string time');
     }
 
     /**
@@ -736,10 +736,7 @@ class TimeHelper
             $date->setTimestamp((int) $datetime);
             $date->setTimezone(new DateTimeZone('UTC'));
         } else {
-            if ($fromTimezone === null) {
-                $fromTimezone = date_default_timezone_get();
-            }
-            $date = new DateTime($datetime, new DateTimeZone($fromTimezone));
+            $date = self::parseString($datetime, new DateTimeZone($fromTimezone ?? date_default_timezone_get()));
         }
         $date->setTimezone(new DateTimeZone($toTimezone));
         return $date->format($format);

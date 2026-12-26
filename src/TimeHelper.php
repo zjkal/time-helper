@@ -189,13 +189,13 @@ class TimeHelper
     }
 
     /**
-     * 返回截止到今天晚上零点之前的秒数
+     * 返回从当前时刻到当前自然日结束（次日 0:00，不含该时刻）的秒数，与 TimeRange::day() 的 end 一致；夏令时切换日按日历日计算。
      * @return int 秒数
      */
     public static function secondUntilMidnight(): int
     {
-        list($y, $m, $d) = explode('-', date('Y-m-d'));
-        return mktime(23, 59, 59, intval($m), intval($d), intval($y)) - time();
+        $now = time();
+        return TimeRange::day($now)['end'] - $now;
     }
 
     /**
@@ -637,8 +637,12 @@ class TimeHelper
      */
     public static function getTimestamp(int $level = 0): int
     {
-        if ($level === 0)
+        if ($level === 0) {
             return time();
+        }
+        if ($level < 1 || $level > 3) {
+            throw new InvalidArgumentException('Unsupported timestamp level');
+        }
         list($msc, $sec) = explode(' ', microtime());
         $digits = $level === 1 ? 3 : ($level === 2 ? 6 : 9);
         // microtime 只提供微秒精度；纳秒单位末三位为 0，避免浮点数损失。

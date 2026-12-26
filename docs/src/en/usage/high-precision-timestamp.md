@@ -16,15 +16,19 @@ If a result exceeds the platform's `PHP_INT_MAX`, the method throws `OverflowExc
 
 ## getTimestamp()
 
-### To obtain a timestamp in seconds, you can use the system function time() instead
+### Unix timestamp in seconds, milliseconds, microseconds, or nanoseconds
 
 #### Parameters
 
-> noting
+| Parameter | Description | Required |
+|:---------:|:------------|:--------:|
+| level | `0` seconds; `1` milliseconds; `2` microseconds; `3` nanoseconds (unit only, not measurement precision) | Optional, default `0` |
+
+An invalid `level` throws `InvalidArgumentException`. When `level` is `0`, this is equivalent to PHP's `time()`.
 
 #### Return Values
 
-> Timestamp in the current seconds
+> Current Unix timestamp at the requested precision (integer)
 
 #### Example code
 

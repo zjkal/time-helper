@@ -11,7 +11,9 @@ This is usually used for setting cache expiration time, setting end time, and so
 
 ## secondUntilMidnight()
 
-### Get the number of seconds until midnight tonight
+### Seconds until the end of the current calendar day
+
+Seconds from now until **midnight at the start of the next day** (exclusive), matching `TimeRange::day()['end']`. On daylight-saving transition days, the count follows the calendar day length.
 
 #### Parameters
 
@@ -19,7 +21,7 @@ This is usually used for setting cache expiration time, setting end time, and so
 
 #### Return Values
 
-> The number of seconds between this moment and 0:00 tonight
+> Seconds from now until the end of the current calendar day (next day 00:00, exclusive)
 
 #### Example code
 

@@ -4,6 +4,11 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.25 Dec 26, 2026
+> * Fix `secondUntilMidnight()`: it previously counted to 23:59:59 (off by one second at the last second and wrong on DST days); it now matches `TimeRange::day()['end']` (until next midnight, exclusive).
+> * `getTimestamp()` throws `InvalidArgumentException` for an invalid `level` instead of silently treating it as nanoseconds.
+> * Holiday docs now state coverage years 2020–2027.
+
 > v1.1.24 Dec 26, 2026
 > * Fix `toTimestamp()` mis-parsing slash dates when `m/d/Y` matches only via field overflow (e.g. `28/10/2033`); formats that trigger overflow warnings are skipped so `d/m/Y` can apply. Ambiguous values such as `03/04/2026` still prefer `m/d/Y`; when no format fits strictly, the previous overflow fallback remains (e.g. `2025年02月30日`).
 

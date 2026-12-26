@@ -116,6 +116,16 @@ class BoundaryTest extends TestCase
         $this->assertFalse(TimeHelper::isThisWeek($range['end']));
     }
 
+    public function testSecondUntilMidnightMatchesNaturalDayEnd()
+    {
+        $now = time();
+        $day = TimeRange::day($now);
+        $remaining = TimeHelper::secondUntilMidnight();
+        $this->assertSame($day['end'] - $now, $remaining);
+        $this->assertGreaterThanOrEqual(0, $remaining);
+        $this->assertLessThanOrEqual($day['end'] - $day['start'], $remaining);
+    }
+
     public function testHighPrecisionTimestamps()
     {
         if (PHP_INT_SIZE < 8) {
@@ -134,6 +144,12 @@ class BoundaryTest extends TestCase
         }
         $this->assertIsInt(TimeHelper::getMilliTimestamp());
         $this->assertIsInt(TimeHelper::getMicroTimestamp());
+    }
+
+    public function testGetTimestampRejectsInvalidLevel()
+    {
+        $this->expectException(InvalidArgumentException::class);
+        TimeHelper::getTimestamp(4);
     }
 
     public function testDayFirstDatesAreNotReadAsMonthFirst(): void

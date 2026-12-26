@@ -11,7 +11,9 @@ prev: /getting-started/installation.md
 
 ## secondUntilMidnight()
 
-### 获取到今天晚上零点之前的秒数
+### 获取到当前自然日结束前的秒数
+
+从当前时刻到**次日 0:00**（不含该时刻）的秒数，与 `TimeRange::day()` 的 `end` 一致；夏令时切换日按日历日计算。
 
 #### 参数
 
@@ -19,7 +21,7 @@ prev: /getting-started/installation.md
 
 #### 返回值
 
-> 从此刻到今天晚上0点的秒数
+> 从此刻到当前自然日结束（次日 0:00，不含）的秒数
 
 #### 示例代码
 

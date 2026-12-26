@@ -6,7 +6,7 @@ next: /en/usage/get-part-of-time.md
 # ⛱️ China Holiday
 
 ::: tip
-Specifically for China's holidays, it currently includes holiday data for 2020–2026. Years without data fall back to Monday–Friday workdays and weekends off; this does not account for official holiday adjustments. A separate class, `ChinaHoliday`, provides these checks.
+Specifically for China's holidays, it currently includes holiday data for 2020–2027. Years without data fall back to Monday–Friday workdays and weekends off; this does not account for official holiday adjustments. A separate class, `ChinaHoliday`, provides these checks.
 :::
 
 ## isWorkday()

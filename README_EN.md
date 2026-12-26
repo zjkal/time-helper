@@ -128,6 +128,13 @@ View the full [Changelog](https://time-helper-docs.vercel.app/en/appendices/chan
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/ardazeybek-dev">
+                    <img src="https://avatars.githubusercontent.com/u/179981861?v=4" width="100;" alt="ardazeybek-dev"/>
+                    <br />
+                    <sub><b>Arda Zeybek</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/miss-sugar">
                     <img src="https://avatars.githubusercontent.com/u/121731951?v=4" width="100;" alt="miss-sugar"/>
                     <br />
@@ -148,20 +155,13 @@ View the full [Changelog](https://time-helper-docs.vercel.app/en/appendices/chan
                     <sub><b>dkoin</b></sub>
                 </a>
             </td>
+		</tr>
+		<tr>
             <td align="center">
                 <a href="https://github.com/ageChen">
                     <img src="https://avatars.githubusercontent.com/u/71121939?v=4" width="100;" alt="ageChen"/>
                     <br />
                     <sub><b>ageChen</b></sub>
-                </a>
-            </td>
-		</tr>
-		<tr>
-            <td align="center">
-                <a href="https://github.com/ardazeybek-dev">
-                    <img src="https://avatars.githubusercontent.com/u/179981861?v=4" width="100;" alt="ardazeybek-dev"/>
-                    <br />
-                    <sub><b>Arda Zeybek</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -179,7 +179,7 @@ View the full [Changelog](https://time-helper-docs.vercel.app/en/appendices/chan
                 </a>
             </td>
 		</tr>
-	</tbody>
+	<tbody>
 </table>
 <!-- readme: contributors -end -->
 

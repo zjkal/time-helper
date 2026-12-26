@@ -43,7 +43,10 @@ class TimeRange
         if ($offset !== 0) {
             $date = $date->modify(sprintf('%+d %s', $offset * $step, $interval));
         }
-        return ['start' => $date->getTimestamp(), 'end' => $date->modify('+' . $step . ' ' . $interval)->getTimestamp()];
+        // 零点被夏令时跳过时当天从 01:00 起，偏移后会沿用 01:00，起止点需重新归零。
+        $start = $date->setTime(0, 0, 0);
+        $end = $start->modify('+' . $step . ' ' . $interval)->setTime(0, 0, 0);
+        return ['start' => $start->getTimestamp(), 'end' => $end->getTimestamp()];
     }
 
     /**

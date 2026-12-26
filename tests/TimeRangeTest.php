@@ -57,6 +57,25 @@ class TimeRangeTest extends TestCase
         }
     }
 
+    public function testMidnightSkippedByDaylightSaving()
+    {
+        $zone = date_default_timezone_get();
+        // 哈瓦那 2026-03-08 的 00:00 直接跳到 01:00
+        date_default_timezone_set('America/Havana');
+        try {
+            $day = TimeRange::day('2026-03-08 12:00:00');
+            $this->assertSame(strtotime('2026-03-08 01:00:00'), $day['start']);
+            $this->assertSame(strtotime('2026-03-09 00:00:00'), $day['end']);
+            $this->assertSame($day, TimeRange::day('2026-03-09 12:00:00', -1));
+            $this->assertSame(strtotime('2026-03-02 00:00:00'), TimeRange::week('2026-03-08 12:00:00')['start']);
+            $this->assertSame(strtotime('2026-03-09 00:00:00'), TimeRange::week('2026-03-08 12:00:00')['end']);
+            $this->assertSame(strtotime('2026-03-01 00:00:00'), TimeRange::month('2026-03-08 12:00:00')['start']);
+            $this->assertSame(strtotime('2026-04-01 00:00:00'), TimeRange::month('2026-03-08 12:00:00')['end']);
+        } finally {
+            date_default_timezone_set($zone);
+        }
+    }
+
     public function testRejectsUnknownPeriod()
     {
         $this->expectException(InvalidArgumentException::class);

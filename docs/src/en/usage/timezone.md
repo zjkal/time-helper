@@ -18,7 +18,7 @@ It mainly provides a way to get the time of different time zones and convert the
 |:------------:|:------------------------------------------------------------------:|:---------------------------------------------------------------------------------:|
 |  toTimezone  |                          Target time zone                          |                                     required                                      |
 | fromTimezone |                         Original time zone                         | Optional, the default is the time zone set by the current PHP runtime environment |
-|   datetime   |                any type of string time or timestamp                |                      Optional, defaults to the current time                       |
+|   datetime   |                any type of string time or timestamp                |         Optional, the default or `null` means the current time                    |
 |    format    | The date format is the same as that of the system function date(). |                         Optional, default is Y-m-d H:i:s                          |
 
 #### Return Values

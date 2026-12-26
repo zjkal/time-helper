@@ -4,7 +4,13 @@ order: 2
 
 # 📄 Changelog
 
-> v1.1.25 Dec 26, 2026
+> v1.2.0 Dec 26, 2026
+> * **Behavior change**: loading `ChinaHoliday` no longer changes the global default time zone to `Asia/Shanghai`; holidays are still evaluated in Beijing time. If your code relied on that side effect, call `date_default_timezone_set('Asia/Shanghai')` yourself.
+> * Correct the data for the extended 2020 Spring Festival: January 31 and February 1 are days off.
+> * Fix `TimeRange` boundaries staying at 01:00 and overlapping adjacent periods in time zones where daylight saving skips midnight (e.g. `America/Havana`).
+> * Fix `diffMonths()` and other difference methods depending on argument order; they now always count from the earlier time, so some month-end results differ from before when the later time is passed first.
+> * Fix `toFriendly()` losing one hour (possibly showing "just now") during the repeated hour at the end of daylight saving.
+> * Fix `timezoneFormat()` throwing `TypeError` when `datetime` is `null`; it now means the current time.
 > * Fix `secondUntilMidnight()`: it previously counted to 23:59:59 (off by one second at the last second and wrong on DST days); it now matches `TimeRange::day()['end']` (until next midnight, exclusive).
 > * `getTimestamp()` throws `InvalidArgumentException` for an invalid `level` instead of silently treating it as nanoseconds.
 > * Holiday docs now state coverage years 2020–2027.

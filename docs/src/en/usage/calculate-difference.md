@@ -4,6 +4,10 @@ order: 4
 
 # 🧮 Calculate Difference
 
+::: info
+The `diff*` methods return non-negative values that do not depend on argument order (since v1.2.0 they always count from the earlier time).
+:::
+
 ## diffSeconds()
 
 ### Calculate the number of seconds between two dates

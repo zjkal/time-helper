@@ -382,12 +382,19 @@ class TimeHelper
         return in_array(self::getWeekDay($datetime), [6, 7]);
     }
 
-    //获得两个日期的差量对象
+    //获得两个日期的差量对象,固定从较早时间向后计算,结果与参数顺序无关
     private static function getDateDiff($datetime, $new_datetime = null): \DateInterval
     {
-        $datetime = self::format('Y-m-d H:i:s', $datetime);
-        $new_datetime = self::format('Y-m-d H:i:s', $new_datetime);
-        return date_diff(date_create($datetime), date_create($new_datetime));
+        $timestamp = self::toTimestamp($datetime);
+        $new_timestamp = self::toTimestamp($new_datetime);
+        // 直接用时间戳构造,避免经本地时间字符串中转时丢失夏令时回拨的时刻。
+        // 不足 23 小时必然不满一个日历日,按 UTC 计算;PHP 8.1 以下在本地时区计算时仍会受回拨影响。
+        $zone = new DateTimeZone(abs($new_timestamp - $timestamp) < 82800 ? 'UTC' : date_default_timezone_get());
+        $from = date_create('@' . min($timestamp, $new_timestamp))->setTimezone($zone);
+        $to = date_create('@' . max($timestamp, $new_timestamp))->setTimezone($zone);
+        $diff = date_diff($from, $to);
+        $diff->invert = (int) ($timestamp > $new_timestamp);
+        return $diff;
     }
 
     /**
@@ -715,13 +722,15 @@ class TimeHelper
      * 不同时区的时间转换
      * @param string      $toTimezone   目标时区
      * @param string|null $fromTimezone 原时区(默认为当前PHP运行环境所设置的时区)
-     * @param int|string  $datetime     任意格式的时间字符串或时间戳(默认为当前时间)
+     * @param int|string|null $datetime 任意格式的时间字符串或时间戳(默认或传 null 为当前时间)
      * @param string      $format       格式化字符串
      * @return string
      * @throws Exception
      */
     public static function timezoneFormat(string $toTimezone, ?string $fromTimezone = null, $datetime = 'now', string $format = 'Y-m-d H:i:s'): string
     {
+        // 与其他方法一致,null 表示当前时间
+        $datetime = $datetime ?? 'now';
         if (is_int($datetime) || self::isTimestamp($datetime)) {
             $date = new DateTime();
             $date->setTimestamp((int) $datetime);

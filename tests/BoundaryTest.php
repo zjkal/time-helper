@@ -152,6 +152,41 @@ class BoundaryTest extends TestCase
         TimeHelper::getTimestamp(4);
     }
 
+    public function testTimezoneFormatTreatsNullAsNow(): void
+    {
+        $before = gmdate('Y-m-d H:i:s');
+        $now = TimeHelper::timezoneFormat('UTC', null, null);
+        $this->assertGreaterThanOrEqual($before, $now);
+        $this->assertLessThanOrEqual(gmdate('Y-m-d H:i:s'), $now);
+    }
+
+    public function testDiffDoesNotDependOnArgumentOrder(): void
+    {
+        foreach ([['2023-01-31', '2023-03-01'], ['2024-02-29', '2025-03-01'], ['2024-02-29', '2024-03-31']] as [$a, $b]) {
+            $this->assertSame(TimeHelper::diffMonths($a, $b), TimeHelper::diffMonths($b, $a), "$a $b");
+            $this->assertSame(TimeHelper::diffYears($a, $b), TimeHelper::diffYears($b, $a), "$a $b");
+            $this->assertSame(TimeHelper::diffDays($a, $b), TimeHelper::diffDays($b, $a), "$a $b");
+        }
+    }
+
+    public function testDateDiffKeepsRepeatedHour(): void
+    {
+        $zone = date_default_timezone_get();
+        date_default_timezone_set('America/New_York');
+        try {
+            // 两个时刻的本地时间都是 01:30，实际相差 1 小时
+            $first = strtotime('2026-11-01 05:30:00 UTC');
+            $diff = \Closure::bind(function (int $a, int $b) {
+                return self::getDateDiff($a, $b);
+            }, null, TimeHelper::class);
+            $this->assertSame(1, $diff($first, $first + 3600)->h);
+            $this->assertSame(0, $diff($first, $first + 3600)->invert);
+            $this->assertSame(1, $diff($first + 3600, $first)->invert);
+        } finally {
+            date_default_timezone_set($zone);
+        }
+    }
+
     public function testDayFirstDatesAreNotReadAsMonthFirst(): void
     {
         $this->assertSame(strtotime('2033-10-28'), TimeHelper::toTimestamp('28/10/2033'));

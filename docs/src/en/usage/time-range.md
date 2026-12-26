@@ -67,7 +67,7 @@ Offsets are applied after moving to the start of the period, avoiding month-end 
 Integers are used directly as Unix timestamps. Date strings use the flexible parsing rules of `TimeHelper::toTimestamp()`. The same rules apply to `contains()`.
 
 ::: info
-Calendar days are calculated in the current default time zone. A daylight saving transition day may contain 23 or 25 hours rather than 86400 seconds. These methods do not change the global default time zone.
+Calendar days are calculated in the current default time zone. A daylight saving transition day may contain 23 or 25 hours rather than 86400 seconds. These methods do not change the global default time zone. If daylight saving skips midnight on a day (e.g. the transition day in `America/Havana`), a boundary falling on that day is its actual first moment (01:00); other boundaries remain at midnight.
 :::
 
 ### Use in SQL queries

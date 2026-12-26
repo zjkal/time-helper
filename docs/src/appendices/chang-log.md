@@ -4,7 +4,13 @@ order: 2
 
 # 📄 更新日志
 
-> v1.1.25 2026年12月26日
+> v1.2.0 2026年12月26日
+> * **行为变化**：引入 `ChinaHoliday` 不再把全局默认时区改为 `Asia/Shanghai`，节假日仍按北京时间判断。若你的代码依赖了原来的副作用，请自行调用 `date_default_timezone_set('Asia/Shanghai')`。
+> * 修正 2020 年春节延长假期数据：1 月 31 日、2 月 1 日为休息日。
+> * 修复零点被夏令时跳过的时区（如 `America/Havana`）下，`TimeRange` 周期起止点停在 01:00、与相邻周期重叠的问题。
+> * 修复 `diffMonths()` 等差值方法的结果随参数顺序变化的问题；现固定从较早时间向后计算，部分月末日期在“较晚时间在前”时结果会与旧版不同。
+> * 修复夏令时「回拨」时段 `toFriendly()` 丢失 1 小时（可能显示「刚刚」）的问题。
+> * 修复 `timezoneFormat()` 的 `datetime` 传 `null` 时抛出 `TypeError` 的问题；现表示当前时间。
 > * 修复 `secondUntilMidnight()` 原按当天 23:59:59 计算导致的末秒差 1 秒及夏令日与自然日不一致问题；现与 `TimeRange::day()['end']` 对齐（到次日 0:00，不含）。
 > * `getTimestamp()` 对非法 `level` 抛出 `InvalidArgumentException`，避免静默当作纳秒精度处理。
 > * 节假日文档年份更新为 2020–2027。

@@ -18,4 +18,23 @@ class ChinaHolidayTest extends TestCase
     {
         $this->assertTrue(ChinaHoliday::isHoliday('1735660800'));
     }
+
+    public function testExtendedSpringFestivalOf2020()
+    {
+        $this->assertTrue(ChinaHoliday::isHoliday('2020-01-31'));
+        $this->assertTrue(ChinaHoliday::isHoliday('2020-02-01'));
+        $this->assertTrue(ChinaHoliday::isWorkday('2020-02-03'));
+    }
+
+    /**
+     * @runInSeparateProcess
+     * @preserveGlobalState disabled
+     */
+    public function testKeepsCallerTimezone()
+    {
+        date_default_timezone_set('UTC');
+        // 北京时间元旦零点，此时 UTC 仍是 2024-12-31
+        $this->assertTrue(ChinaHoliday::isHoliday(1735660800));
+        $this->assertSame('UTC', date_default_timezone_get());
+    }
 }

@@ -120,17 +120,17 @@ composer require zjkal/time-helper
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/shaurya703">
-                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
-                    <br />
-                    <sub><b>Shaurya Kesarwani</b></sub>
-                </a>
-            </td>
-            <td align="center">
                 <a href="https://github.com/ardazeybek-dev">
                     <img src="https://avatars.githubusercontent.com/u/179981861?v=4" width="100;" alt="ardazeybek-dev"/>
                     <br />
                     <sub><b>Arda Zeybek</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/shaurya703">
+                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
+                    <br />
+                    <sub><b>Shaurya Kesarwani</b></sub>
                 </a>
             </td>
             <td align="center">

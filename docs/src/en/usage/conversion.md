@@ -97,6 +97,14 @@ TimeHelper::toTimestamp('2023年9月 5点');
 TimeHelper::toTimestamp('2026年2月');
 // same as strtotime('2026-02-01')
 
+/* Slash dates: d/m/Y when m/d/Y would overflow (day > 12) */
+TimeHelper::toTimestamp('28/10/2033');
+// same as strtotime('2033-10-28')
+
+/* Slash dates: m/d/Y still wins when both interpretations fit */
+TimeHelper::toTimestamp('03/04/2026');
+// same as strtotime('2026-03-04')
+
 /* Integer timestamps outside the loose range (e.g. from beforeYear) */
 TimeHelper::format('Y-m-d', TimeHelper::beforeYear(10, '1975-03-01'));
 // 1965-03-01

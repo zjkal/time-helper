@@ -4,6 +4,9 @@ order: 2
 
 # 📄 Changelog
 
+> v1.1.24 Dec 26, 2026
+> * Fix `toTimestamp()` mis-parsing slash dates when `m/d/Y` matches only via field overflow (e.g. `28/10/2033`); formats that trigger overflow warnings are skipped so `d/m/Y` can apply. Ambiguous values such as `03/04/2026` still prefer `m/d/Y`; when no format fits strictly, the previous overflow fallback remains (e.g. `2025年02月30日`).
+
 > v1.1.23 Dec 25, 2026
 > * Fix `beforeHour` / `afterHour` / `beforeMinute` / `afterMinute` on the night clocks go back (end of daylight saving): offsets and `$round` could be off by an hour or resolve to the wrong duplicate local time; hours and minutes now use fixed second counts, with rounding aligned to the current time zone.
 

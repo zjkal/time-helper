@@ -59,8 +59,9 @@ class TimeHelper
 
     /**
      * 将任意时间类型的参数转为时间戳
-     * 请注意 m/d/y 或 d-m-y 格式的日期，如果分隔符是斜线（/），则使用美洲的 m/d/y 格式。如果分隔符是横杠（-）或者点（.），则使用欧洲的 d-m-y 格式。
-     * 为了避免潜在的错误，您应该尽可能使用 YYYY-MM-DD 格式或者使用 date_create_from_format() 函数。
+     * 请注意 m/d/y 或 d-m-y 格式的日期：分隔符为斜线（/）时，在月/日（m/d/Y）与日/月（d/m/Y）均可成立的情况下优先美洲 m/d/y；
+     * 若按 m/d/Y 解析会触发 PHP 字段越界进位（如 28/10/2033），则跳过该格式并尝试 d/m/Y。分隔符为横杠（-）或点（.）时仍按欧洲 d-m-y 处理。
+     * 为避免歧义，请尽可能使用 YYYY-MM-DD，或对本库的 parseExact() / date_create_from_format() 指定格式。
      * @param int|string $datetime 要转换为时间戳的字符串或数字,如果为空则返回当前时间戳
      * @return int 时间戳
      */

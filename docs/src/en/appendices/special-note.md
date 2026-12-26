@@ -6,5 +6,11 @@ prev: /en/usage/china-holiday.md
 # 🪧 Special Note
 
 ::: warning
-All time-related methods can accept time in any format or timestamp. However, please note that for dates in the format of m/d/y or d-m-y, if the separator is a slash (/), the American m/d/y format is used. If the separator is a hyphen (-) or a dot (.), the European d-m-y format is used. To avoid potential errors, it is recommended to use the YYYY-MM-DD format or other formats as much as possible.
+All time-related methods accept strings or timestamps in many formats. For **m/d/y** and **d-m-y** style dates, flexible parsing (`toTimestamp()` and similar) works as follows:
+
+- **Slash (/)**: when both `m/d/Y` and `d/m/Y` match without field overflow, **American m/d/Y** wins (e.g. `03/04/2026` → 2026-03-04).
+- **Slash (/)**: if `m/d/Y` would overflow (e.g. treating `28` as a month), that format is skipped and **d/m/Y** is used (e.g. `28/10/2033` → 2033-10-28).
+- **Hyphen (-) or dot (.)**: European **d-m-y / d.m.Y** style formats apply.
+
+Use `parseExact()` / `isValidDate()` when the format must be fixed (forms, validation). For day-to-day input, prefer **YYYY-MM-DD** or an explicit format so ambiguous values such as `02/03/2024` are not parsed against your intent.
 :::

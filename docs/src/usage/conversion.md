@@ -97,6 +97,14 @@ TimeHelper::toTimestamp('2023年9月 5点');
 TimeHelper::toTimestamp('2026年2月');
 // 与 strtotime('2026-02-01') 相同
 
+/* 斜杠日期：无法按 m/d/Y 正确对齐时按 d/m/Y（日大于 12） */
+TimeHelper::toTimestamp('28/10/2033');
+// 与 strtotime('2033-10-28') 相同
+
+/* 斜杠日期：两种写法都成立时仍优先 m/d/Y */
+TimeHelper::toTimestamp('03/04/2026');
+// 与 strtotime('2026-03-04') 相同
+
 /* 区间外的整数时间戳（如 beforeYear 的返回值） */
 TimeHelper::format('Y-m-d', TimeHelper::beforeYear(10, '1975-03-01'));
 // 1965-03-01

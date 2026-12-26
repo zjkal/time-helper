@@ -5,7 +5,7 @@ order: 13
 # ✅ Strict Date Parsing
 
 ::: tip
-`toTimestamp()` keeps its existing flexible parsing for natural language, relative times, and different date formats. Use `parseExact()` and `isValidDate()` when validating form input or requiring a specific format.
+`toTimestamp()` keeps flexible parsing for natural language, relative times, and mixed date formats. Ambiguous slash dates such as `03/04/2026` still default to `m/d/Y`; values like `28/10/2033` fall back to `d/m/Y` when `m/d/Y` would overflow. Use `parseExact()` and `isValidDate()` when the format must be fixed (forms, validation).
 :::
 
 ## parseExact()

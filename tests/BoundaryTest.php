@@ -226,6 +226,26 @@ class BoundaryTest extends TestCase
         $this->assertSame(20260101, TimeHelper::toTimestamp(20260101));
     }
 
+    public function testYearMonthStringWithDot(): void
+    {
+        foreach (['2026.05', '2026.5'] as $value) {
+            $this->assertFalse(TimeHelper::isTimestamp($value));
+            $this->assertSame(strtotime('2026-05-01'), TimeHelper::toTimestamp($value));
+        }
+        $this->assertSame('2026-12-01', TimeHelper::timezoneFormat('UTC', 'UTC', '2026.12', 'Y-m-d'));
+        // 不是年月的小数仍是时间戳
+        $this->assertTrue(TimeHelper::isTimestamp('2026.13'));
+        $this->assertTrue(TimeHelper::isTimestamp('1767225600.05'));
+    }
+
+    public function testTwelveHourTimeKeepsSeconds(): void
+    {
+        $expected = strtotime('2033-10-28 15:05:09');
+        $this->assertSame($expected, TimeHelper::toTimestamp('28/10/2033 3:05:09 PM'));
+        $this->assertSame($expected, TimeHelper::toTimestamp('2033年10月28日 03:05:09 pm'));
+        $this->assertSame($expected - 9, TimeHelper::toTimestamp('28/10/2033 3:05 PM'));
+    }
+
     public function testTimezoneFormatSupportsSpecialFormats(): void
     {
         $zone = date_default_timezone_get();

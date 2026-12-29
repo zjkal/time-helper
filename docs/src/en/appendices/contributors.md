@@ -16,17 +16,17 @@ order: 3
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/shaurya703">
-                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
-                    <br />
-                    <sub><b>Shaurya Kesarwani</b></sub>
-                </a>
-            </td>
-            <td align="center">
                 <a href="https://github.com/ardazeybek-dev">
                     <img src="https://avatars.githubusercontent.com/u/179981861?v=4" width="100;" alt="ardazeybek-dev"/>
                     <br />
                     <sub><b>Arda Zeybek</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/shaurya703">
+                    <img src="https://avatars.githubusercontent.com/u/153742516?v=4" width="100;" alt="shaurya703"/>
+                    <br />
+                    <sub><b>Shaurya Kesarwani</b></sub>
                 </a>
             </td>
             <td align="center">
@@ -57,6 +57,13 @@ order: 3
                     <img src="https://avatars.githubusercontent.com/u/71121939?v=4" width="100;" alt="ageChen"/>
                     <br />
                     <sub><b>ageChen</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/EnzoLaurenceau">
+                    <img src="https://avatars.githubusercontent.com/u/58723691?v=4" width="100;" alt="EnzoLaurenceau"/>
+                    <br />
+                    <sub><b>Enzo Laurenceau -- Lhérisson</b></sub>
                 </a>
             </td>
             <td align="center">

@@ -16,6 +16,11 @@ Since **v1.2.0**:
 - Out-of-range dates or times (e.g. `2026-02-31`, `25点`, `24:00`) no longer roll over and throw `InvalidArgumentException`.
 - 8-digit strings starting with `19`/`20` are parsed as `Ymd` dates (e.g. `'20260101'`); integers are still timestamps.
 
+Since **v1.2.1**:
+
+- `Y.m` strings with a `19`/`20` year prefix (e.g. `'2026.05'`, `'2026.5'`) parse as the first day of that month and `isTimestamp()` returns `false`; invalid months and decimal timestamp strings are still timestamps.
+- 12-hour times with seconds (e.g. `3:05:09 PM`, `03:05:09 pm`) keep seconds under flexible parsing.
+
 ::: tip
 It is used to convert crawlers crawling web pages or third-party programs to connect with different time formats
 :::
@@ -75,6 +80,10 @@ TimeHelper::isTimestamp(164636013);
 /* A Ymd string is a date, not a timestamp */
 TimeHelper::isTimestamp('20260101');
 // false
+
+/* A Y.m year-month string is also a date, not a timestamp */
+TimeHelper::isTimestamp('2026.05');
+// false
 ```
 
 ## toTimestamp()
@@ -109,6 +118,14 @@ TimeHelper::toTimestamp('2026年2月');
 /* 8-digit Ymd string */
 TimeHelper::toTimestamp('20260101');
 // same as strtotime('2026-01-01')
+
+/* Y.m year-month string */
+TimeHelper::toTimestamp('2026.05');
+// same as strtotime('2026-05-01')
+
+/* 12-hour time with seconds */
+TimeHelper::toTimestamp('28/10/2033 3:05:09 PM');
+// same as strtotime('2033-10-28 15:05:09')
 
 /* Out-of-range date */
 TimeHelper::toTimestamp('2026-02-31');

@@ -4,6 +4,10 @@ order: 2
 
 # 📄 Changelog
 
+> v1.2.1 Dec 29, 2026
+> * Fix `Y.m` month-only strings (e.g. `'2026.05'`) being treated as timestamps; `isTimestamp()` returns `false`, consistent with `'20260101'` and strings that include a time part such as `'2026.05 10:20'`. Invalid months (e.g. `'2026.13'`) and decimal timestamp strings are still timestamps.
+> * Fix flexible parsing dropping seconds on 12-hour times with seconds (e.g. `28/10/2033 3:05:09 PM`).
+
 > v1.2.0 Dec 26, 2026
 > * **Behavior change**: out-of-range dates or times (e.g. `2026-02-31`, `2026年2月3日 25点`, `24:00`, `0000-00-00`) no longer roll over; `toTimestamp()` and the methods built on it throw `InvalidArgumentException`.
 > * **Behavior change**: 8-digit strings starting with `19`/`20` (e.g. `'20260101'`) are parsed as `Ymd` dates and `isTimestamp()` returns `false` for them; integers are still timestamps.

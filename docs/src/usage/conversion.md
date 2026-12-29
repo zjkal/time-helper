@@ -16,6 +16,11 @@ PHP **`int` 类型**的时间参数一律视为 Unix 时间戳，不受宽松区
 - 越界的日期或时间（如 `2026-02-31`、`25点`、`24:00`）不再自动进位，抛出 `InvalidArgumentException`。
 - `19`/`20` 开头的 8 位数字字符串按 `Ymd` 日期解析（如 `'20260101'`）；整数仍是时间戳。
 
+自 **v1.2.1** 起：
+
+- `19`/`20` 开头的 `Y.m` 年月字符串（如 `'2026.05'`、`'2026.5'`）按当月 1 日解析，`isTimestamp()` 返回 `false`；无效月份与小数时间戳字符串仍视为时间戳。
+- 带秒的 12 小时制（如 `3:05:09 PM`、`03:05:09 pm`）在宽松解析中保留秒。
+
 ::: tip
 用于爬虫爬取网页或第三方程序对接时,时间格式不统一的转换
 :::
@@ -75,6 +80,10 @@ TimeHelper::isTimestamp(164636013);
 /* Ymd 格式的字符串是日期，不是时间戳 */
 TimeHelper::isTimestamp('20260101');
 // false
+
+/* Y.m 年月同样是日期，不是时间戳 */
+TimeHelper::isTimestamp('2026.05');
+// false
 ```
 
 ## toTimestamp()
@@ -109,6 +118,14 @@ TimeHelper::toTimestamp('2026年2月');
 /* Ymd 格式的 8 位数字字符串 */
 TimeHelper::toTimestamp('20260101');
 // 与 strtotime('2026-01-01') 相同
+
+/* Y.m 年月字符串 */
+TimeHelper::toTimestamp('2026.05');
+// 与 strtotime('2026-05-01') 相同
+
+/* 12 小时制带秒 */
+TimeHelper::toTimestamp('28/10/2033 3:05:09 PM');
+// 与 strtotime('2033-10-28 15:05:09') 相同
 
 /* 越界日期 */
 TimeHelper::toTimestamp('2026-02-31');

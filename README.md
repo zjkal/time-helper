@@ -164,6 +164,13 @@ composer require zjkal/time-helper
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/EnzoLaurenceau">
+                    <img src="https://avatars.githubusercontent.com/u/58723691?v=4" width="100;" alt="EnzoLaurenceau"/>
+                    <br />
+                    <sub><b>Enzo Laurenceau -- Lhérisson</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/zookao">
                     <img src="https://avatars.githubusercontent.com/u/7577176?v=4" width="100;" alt="zookao"/>
                     <br />

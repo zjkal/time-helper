@@ -36,8 +36,8 @@ class TimeHelper
         'F jS, Y',
         'M jS, Y'
     ];
-    //常见的特殊时间格式
-    private static $time_formats = ['H', 'H:i', 'H:i:s', 'H点', 'H点i分', 'H点i分s秒', 'H时', 'H时i分', 'H时i分s秒', 'g:i a', 'h:i a'];
+    //常见的特殊时间格式；带秒的 12 小时制须排在前面，否则 a 会跳过多余字符，把秒丢掉
+    private static $time_formats = ['H', 'H:i', 'H:i:s', 'H点', 'H点i分', 'H点i分s秒', 'H时', 'H时i分', 'H时i分s秒', 'g:i:s a', 'h:i:s a', 'g:i a', 'h:i a'];
 
     /**
      * 判断是否为时间戳格式
@@ -46,8 +46,8 @@ class TimeHelper
      */
     public static function isTimestamp($timestamp): bool
     {
-        // 19/20 开头的 8 位数字字符串按 Ymd 日期处理，如 '20260101'
-        if (is_string($timestamp) && preg_match('/^(19|20)\d{6}$/D', $timestamp)) {
+        // 19/20 开头的 8 位数字字符串按 Ymd 日期处理，如 '20260101'；年月形式如 '2026.05' 按 Y.m 日期处理
+        if (is_string($timestamp) && preg_match('/^(19|20)(\d{6}|\d{2}\.(0?[1-9]|1[0-2]))$/D', $timestamp)) {
             return false;
         }
         // Unix 起点是绝对时刻，不能因默认时区位于 UTC 以西而排除 0。

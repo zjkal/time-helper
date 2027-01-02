@@ -264,7 +264,7 @@ class TimeHelper
             $type = $lang == 'zh' ? '年' : ' year';
         } elseif ($interval->m) {
             $count = $interval->m;
-            $type = $lang == 'zh' ? '月' : ' month';
+            $type = $lang == 'zh' ? '个月' : ' month';
         } elseif ($interval->d) {
             $count = $interval->d;
             $type = $lang == 'zh' ? '天' : ' day';

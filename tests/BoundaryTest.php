@@ -107,6 +107,16 @@ class BoundaryTest extends TestCase
         $this->assertSame('2 hours ago', TimeHelper::toFriendly(time() - 7500, 'en'));
     }
 
+    public function testFriendlyMonths()
+    {
+        // 任意连续 100 天都满 3 个月、不满 4 个月，结果与运行日期无关。
+        $seconds = 100 * 86400;
+        $this->assertSame('3个月前', TimeHelper::toFriendly(time() - $seconds));
+        $this->assertSame('3个月后', TimeHelper::toFriendly(time() + $seconds));
+        $this->assertSame('3 months ago', TimeHelper::toFriendly(time() - $seconds, 'en'));
+        $this->assertSame('in 3 months', TimeHelper::toFriendly(time() + $seconds, 'en'));
+    }
+
     public function testThisWeekExcludesNextMonday()
     {
         $range = TimeRange::week();
